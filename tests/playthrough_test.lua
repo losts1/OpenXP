@@ -111,6 +111,7 @@ local function playToEnd(game, OXP, objectives, who)
 end
 
 local combos, stepsPlayed = 0, 0
+local soupPlayed = {}
 for _, faction in ipairs({ "Alliance", "Horde" }) do
     for _, race in ipairs(RACES[faction]) do
         for _, class in ipairs(CLASSES) do
@@ -161,12 +162,19 @@ for _, faction in ipairs({ "Alliance", "Horde" }) do
             local OXP = game:LoadAddon()
             game:Login()
             local objectives = objectiveCounts(OXP)
-            for _, d in ipairs(OXP.Registry.ForPlayer(nil, "OpenXP Dungeons")) do
+            -- Then SoupEngine's dungeon and zone guides, each on its own, when
+            -- their files are in Guides.xml (inside steps have no goto: they
+            -- finish by quest state, like the rest).
+            for _, groupName in ipairs({ "OpenXP Dungeons", "SoupEngine Dungeons (" .. faction .. ")",
+                    "SoupEngine Zones (" .. faction .. ")" }) do
+            for _, d in ipairs(OXP.Registry.ForPlayer(nil, groupName)) do
                 OXP.Engine.Load(d, 1)
                 playToEnd(game, OXP, objectives, who .. " " .. d.name)
                 local done, total = OXP.Engine.GetProgress()
                 t.ok(done == total, who .. ": " .. d.name .. " finished " .. done .. "/" .. total)
                 stepsPlayed = stepsPlayed + total
+                soupPlayed[groupName] = (soupPlayed[groupName] or 0) + 1
+            end
             end
             t.eq(#game.errors, 0, who .. ": Lua errors in dungeons: " .. table.concat(game.errors, " | "))
             combos = combos + 1
@@ -174,5 +182,6 @@ for _, faction in ipairs({ "Alliance", "Horde" }) do
     end
 end
 print(("   played %d characters, %d steps"):format(combos, stepsPlayed))
+for name, n in pairs(soupPlayed) do print(("   %s: %d guide plays"):format(name, n)) end
 
 return t.fails

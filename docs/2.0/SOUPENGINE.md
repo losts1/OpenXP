@@ -31,7 +31,10 @@ see "SoupEngine walks only" below.
 - `tests/nav_test.lua`: a baked-walk case with a small fake OpenXP_Nav.
 - `tests/playthrough_test.lua`: also plays the guide group
   `SoupEngine Test (<Faction>)` for every race and class when SoupEngine
-  guide files are listed in `Guides.xml`; skipped otherwise.
+  guide files are listed in `Guides.xml`; skipped otherwise. Since 2.1 it
+  also plays every guide of `SoupEngine Dungeons (<Faction>)` and
+  `SoupEngine Zones (<Faction>)` (files in `Guides/SoupEngine/<Faction>/`)
+  on its own, like the OpenXP Dungeons.
 - `docs/2.0/SOUPENGINE.md`: this note.
 
 ## SoupEngine guides in OpenXP

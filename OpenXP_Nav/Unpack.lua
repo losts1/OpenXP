@@ -4,6 +4,7 @@
 -- NAV.packedInstance (dungeon graphs by instance map id), which the zone files fill.
 -- Loaded any other way (dofile, a test) it just returns Unpack.
 -- Returns { n = count, x = {}, y = {}, z = {}, indoor = {}, links = {[a] = {b, secs, b, secs, ...}},
+--           (links from a to b; a one-way link, a drop or a portal, is listed only at a)
 --           starts = {[cell*2 + indoor] = {node, ...}}, grid = nil or {x0, y0, size, cols} }
 -- with 1-based node indexes. Zone cells are row*100+col of the zone map (in %); dungeon
 -- cells (grid set) are row*cols+col of a world grid starting at x0, y0.
@@ -68,6 +69,14 @@ local function Unpack(s)
         local list = {}
         for k = 1, u() do list[k] = u() + 1 end
         g.starts[cell * 2 + ind] = list
+    end
+    if pos <= #s then       -- one-way links (drops, portals): only from a to b
+        for _ = 1, u() do
+            local a, b = u() + 1, u() + 1
+            local dx, dy = g.x[a] - g.x[b], g.y[a] - g.y[b]
+            local la = g.links[a]
+            la[#la + 1], la[#la + 2] = b, sqrt(dx * dx + dy * dy) / RUN + u() / 2
+        end
     end
     return g
 end

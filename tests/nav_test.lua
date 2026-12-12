@@ -810,7 +810,8 @@ if io.open(ROOT .. "/OpenXP_Nav/Graphs/wetlands.lua") and io.open(ROOT .. "/Open
     assert(loadfile(ROOT .. "/OpenXP_Nav/Paths-Alliance.lua"))("OpenXP_Nav", NAV)
     OXP.WalkPaths.Use(NAV)
     local key = "1437:15.77,46.39>1437:38.91,52.34"
-    t.ok(NAV.paths[key] == nil, "nothing baked from the crocolisks to Whelgar's Excavation Site")
+    -- newer OpenXP_Nav packs may bake this leg: drop it so the join is still tested
+    NAV.paths[key] = nil
     local pts = OXP.WalkPaths.Between(1437, 15.77, 46.39, 1437, 38.91, 52.34)
     t.ok(pts and #pts > 3 and pts[#pts][1] == 38.91, "a way there, ending on the spot")
     local east, south = 0, 0

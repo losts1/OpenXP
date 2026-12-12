@@ -30,11 +30,13 @@ Graphs\hillsbrad_foothills.lua
 Graphs\ironforge.lua
 Graphs\loch_modan.lua
 Graphs\moonglade.lua
+Graphs\mount_hyjal.lua
 Graphs\mulgore.lua
 Graphs\orgrimmar.lua
 Graphs\redridge_mountains.lua
 Graphs\riverglades.lua
 Graphs\searing_gorge.lua
+Graphs\shen_dralas.lua
 Graphs\silithus.lua
 Graphs\silverpine_forest.lua
 Graphs\stonetalon_mountains.lua
