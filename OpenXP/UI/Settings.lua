@@ -269,6 +269,7 @@ local PAGES = {
     { key = "maps", title = L("Maps"), sub = L("What the world map and minimap show"), build = function(p)
         Heading(p, L("World map and minimap"))
         Toggle(p, "mapRoute", L("Route line"), OXP.Target.BAKED_ONLY and L("SoupEngine's walk to the step's spots.") or L("The way to the step's spots."))
+        Toggle(p, "routeNextOnly", L("Route line to the next stop only"), L("Only to where the arrow points. The next part shows once you get there."))
         Slider(p, "routeWidth", L("Route line width"), nil, 0.75, 4, 0.25, function(v) return ("%.2f"):format(v) end)
         Toggle(p, "mapAreas", L("Kill and loot areas"), L("The current step's area. Needs Questie for steps that don't name their own area."))
         Toggle(p, "mapPins", L("Step pins"), L("! where you pick a quest up, ? where you hand one in."))

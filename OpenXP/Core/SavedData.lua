@@ -43,6 +43,7 @@ local ACCOUNT_DEFAULTS = {
         mapIconScale = 1,
         -- maps
         mapRoute = true,           -- the route line on the world map and minimap
+        routeNextOnly = false,     -- the route line only to the next stop, not the steps after it (GitHub #211)
         mapAreas = true,           -- kill/loot areas
         mapPins = true,            -- pins for the step's waypoints
         routeStyle = "roads",      -- "roads": keep to roads; "direct": the shortest way

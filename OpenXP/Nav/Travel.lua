@@ -32,6 +32,7 @@ local FLY_EXTRA = 20        -- seconds: talking to the flight master, landing
 local HEARTH_SECS = 25
 local MIN_LEG = 25          -- yards: shorter walks aren't worth a line of their own
 local REPLAN = 2            -- seconds between working the way out again
+local NEAR = 1200           -- yards: a spot in the next zone this close is walked to, never hearthed to
 
 function Travel.IsOn()
     return OXP.settings.travel ~= false
@@ -453,6 +454,12 @@ function Travel.PlanFor(target)
     local from = { wx = px, wy = py, inst = pinst, zones = { [pmap or 0] = true }, name = L("you"), kind = "you" }
     local to = { wx = target.wx, wy = target.wy, inst = target.instance, zones = { [target.map] = true },
                  name = target.title, kind = "target", map = target.map }
+    -- just over a zone border (the Snapjaws along the river in Alterac, with
+    -- their spot in Hillsbrad): walk, the arrow copes. Without this the
+    -- planner, which only knows a costly "far" walk between zones, sent you
+    -- to hearth to Southshore while you stood among them (GitHub #221).
+    local near = Dist(from, to)
+    if near and near <= NEAR then Travel.plan = nil return nil end
     local path = Search(from, to)
     if not path then Travel.plan = nil return nil end
     local legs = Legs(path, to)

@@ -474,6 +474,8 @@ function Draw.WorkOutUpcoming()
             -- an "as you go" step behind you: the current step still follows
             startAt = (aim.pos and aim.pos >= first) and aim.pos + 1 or first
             if hint or OXP.Target.override then return out end
+            -- only the leg to the next stop (GitHub #211)
+            if OXP.settings.routeNextOnly then return out end
         end
     end
     local willHave = {}
@@ -484,6 +486,7 @@ function Draw.WorkOutUpcoming()
         if state ~= "done" and state ~= "skipped" and state ~= "chain" and not (missing and not willHave[missing]) then
             local stop = StepStop(step)
             if stop then out[#out + 1] = stop end
+            if OXP.settings.routeNextOnly and #out > 0 then break end
             for _, g in ipairs(step.goals) do
                 if g[1] == "accept" and g.quest then willHave[g.quest] = true end
             end

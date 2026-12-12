@@ -12,6 +12,13 @@ local BLUE = "|cFF5AB8FF"
 -- Newest first.
 Welcome.CHANGELOG = {
     {
+        version = "2.0.17", date = "2026-12",
+        changes = {
+            "New setting: Settings > Maps > \"Route line to the next stop only\". The line on the world map and minimap then runs only to where the arrow points, and the next part shows once you get there.",
+            "No more \"Use your Hearthstone\" when the step's spot is just over a zone border. For example, at the Snapjaws along the river, which counts as Alterac Mountains, the guide no longer sends you to hearth to Southshore.",
+        },
+    },
+    {
         version = "2.0.16", date = "2026-12",
         changes = {
             "Targets list and item button: a drag always ends when you let go of the mouse, when the list redraws or just before combat starts. Before, the list could stay stuck to the mouse and lock up the game.",
