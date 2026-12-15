@@ -12,6 +12,13 @@ local BLUE = "|cFF5AB8FF"
 -- Newest first.
 Welcome.CHANGELOG = {
     {
+        version = "2.1.1", date = "2026-12",
+        changes = {
+            "Stranglethorn, Nesingwary's camp: the Hemet Nesingwary and Hunting in Stranglethorn letters are handed in if you carry them, and no longer hold the guide up if you never took them.",
+            "Horde, The Hinterlands: the Highvale report, notes and records are only burned if you have Lines of Communication from the Undercity, so you aren't sent up to the camps for nothing.",
+        },
+    },
+    {
         version = "2.1.0", date = "2026-12",
         changes = {
             "Dungeon guides for all 28 five-player dungeons: the 19 classic ones and Forever's 9 new ones (The Hall of Thanes, Ruins of Lordaeron, Excavation Site: Wetlands, City of Dalaran, The Drowned City, Krol'dok Stronghold, Alcaz Prison, Blackmaw Hold, The Shaper's Terrace). Each one gathers the dungeon's quests, walks you to the entrance and lists the bosses in order with short tips. Quests inside are optional, so you're never held up without them. Pick them from the guide list under SoupEngine Dungeons.",

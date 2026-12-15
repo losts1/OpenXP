@@ -21721,7 +21721,7 @@ OXP.AddGuides({
         { "turnin", quest = 583, text = "Turn in Welcome to the Jungle" },
         { "target", name = "Hemet Nesingwary" },
         { "goto", x = 35.66, y = 10.81, zone = "1434" },
-        { "turnin", quest = 5762, text = "Turn in Hemet Nesingwary (|cOXP_FRIENDLY_Hemet Nesingwary|r, from Thousand Needles)" },
+        { "turnin", optional = true, quest = 5762, text = "Turn in Hemet Nesingwary (|cOXP_FRIENDLY_Hemet Nesingwary|r, from Thousand Needles)" },
         { "target", name = "Hemet Nesingwary" },
         { "goto", x = 35.66, y = 10.81, zone = "1434" },
         { "accept", quest = 194, text = "Accept Raptor Mastery" },
