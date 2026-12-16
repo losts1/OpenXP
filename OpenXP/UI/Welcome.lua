@@ -12,6 +12,12 @@ local BLUE = "|cFF5AB8FF"
 -- Newest first.
 Welcome.CHANGELOG = {
     {
+        version = "2.1.2", date = "2026-12",
+        changes = {
+            "A quest a giver wouldn't offer while you still carried the quest before it now shows up once that one is handed in (Skirmish at Echo Ridge after Investigate Echo Ridge no longer stays hidden).",
+        },
+    },
+    {
         version = "2.1.1", date = "2026-12",
         changes = {
             "Stranglethorn, Nesingwary's camp: the Hemet Nesingwary and Hunting in Stranglethorn letters are handed in if you carry them, and no longer hold the guide up if you never took them.",

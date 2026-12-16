@@ -75,7 +75,14 @@ end
 
 local function outOfReach(q)
     local list = OXP.char and OXP.char.notOffered
-    if list ~= nil and list[q] == true then return true end
+    -- only while the earlier quest is still missing: once it's turned in the
+    -- giver offers it (Skirmish at Echo Ridge, noted while Investigate Echo
+    -- Ridge was still in the log, stayed hidden until you took it: GitHub #227)
+    if list ~= nil and list[q] == true then
+        local DB = OXP.QuestDB
+        if not (DB and DB.Blocked) or DB.Blocked(q) then return true end
+        list[q] = nil
+    end
     return breadcrumbGone(q)
 end
 Goals.OutOfReach = outOfReach

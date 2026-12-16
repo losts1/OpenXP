@@ -282,7 +282,10 @@ function Auto.NoteNotOffered(npcId, offered, titles)
     for _, id in ipairs(WantedHere()) do
         local name = DB.QuestName(id)
         local shown = offered[id] or (name and titles[name:lower()])
-        if not shown and GivesQuest(npcId, id) and DB.Blocked(id) then
+        local missing = not shown and GivesQuest(npcId, id) and DB.Blocked(id)
+        -- an earlier quest you carry, about to be handed in here, isn't missing
+        -- (Investigate Echo Ridge before Skirmish at Echo Ridge: GitHub #227)
+        if missing and not OXP.Quests.IsOnQuest(missing) then
             OXP.char.notOffered = OXP.char.notOffered or {}
             OXP.char.notOffered[id] = true
             noted = noted + 1
