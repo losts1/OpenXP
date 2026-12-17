@@ -20,6 +20,7 @@ local LOOKAHEAD = 60
 
 local function On(key)
     if IsShiftKeyDown and IsShiftKeyDown() then return false end
+    if OXP.Paused() then return false end -- /oxp pause (GitHub #224)
     return OXP.settings[key] ~= false
 end
 

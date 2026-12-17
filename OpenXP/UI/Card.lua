@@ -1320,7 +1320,7 @@ end
 -- Shown whenever it's switched on: with no guide loaded yet it is one line
 -- that opens Pick a guide, so it's never missing at login.
 local function Visible()
-    return Settings() ~= nil and Settings().cardShown and Card.enabled
+    return Settings() ~= nil and Settings().cardShown and Card.enabled and not OXP.Paused()
 end
 
 -- a cheap fingerprint of what the card draws: it's only laid out again when

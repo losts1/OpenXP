@@ -14,7 +14,12 @@ Welcome.CHANGELOG = {
     {
         version = "2.1.2", date = "2026-12",
         changes = {
-            "A quest a giver wouldn't offer while you still carried the quest before it now shows up once that one is handed in (Skirmish at Echo Ridge after Investigate Echo Ridge no longer stays hidden).",
+            "New: pause OpenXP with /oxp pause, Shift-click on the minimap button, or Settings > Guides > Pause. The card, arrow, buttons, map lines and pins, nameplate markers and quest automation all go away until you resume (click the minimap button), so it's out of the way while you craft. Your progress is still followed.",
+            "New setting: Settings > Guides > \"Skip quests it thinks I can't or needn't take\". Turn it off and a step waits for you instead of moving on when the quest giver didn't offer the quest or you took another one instead.",
+            "A quest a giver wouldn't offer while you still carried the quest before it now shows up once that one is handed in. This fixes Skirmish at Echo Ridge, The Decrepit Ferry, Return to Quinn and others staying hidden when you talk to the giver before handing in.",
+            "Horde 45-47 Dustwallow Marsh: the goblins at the edge of the Wyrmbog (Whelps are the Worst!, Dragon Scales, Post Burnt Tails and Active Ingredient) are picked up and done along with the Dragonmurk kills.",
+            "Elwynn Forest for Dwarves and Gnomes: Good Steel is passed from level 13 on, when it's grey.",
+            "The quest item button finds a quest's usable item in your bags even when the game can't say which item the quest log hands you, so it no longer stays hidden.",
         },
     },
     {

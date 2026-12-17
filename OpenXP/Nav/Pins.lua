@@ -833,7 +833,7 @@ end
 function Pins.Refresh()
     Pins.Clear()
     if tipOwner then OnLeave() end
-    if not Engine.GetGuide() then return end
+    if not Engine.GetGuide() or OXP.Paused() then return end
     if OXP.settings.mapPins ~= false then AddSteps() end
     AddAreas() -- Settings > Maps > Kill and loot areas (MapDraw.CurrentAreas)
     AddMobs()

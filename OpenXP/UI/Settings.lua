@@ -234,6 +234,10 @@ local PAGES = {
         Toggle(p, "autoNextGuide", L("Load the next guide when one is finished"), L("You go straight on to the next zone."))
         Toggle(p, "smartStartOnLogin", L("Move me to the right section at log in"),
             L("When you log in far past the step you're on, the guide jumps to where you are."))
+        Toggle(p, "autoSkip", L("Skip quests it thinks I can't or needn't take"),
+            L("When a quest's giver didn't offer it, or you took another quest instead, the guide moves on. Off: the step waits until you take the quest or skip it yourself."))
+        ButtonRow(p, L("Pause OpenXP"), L("Hides the card, arrow, buttons, map lines and pins and stops automation until you resume, for crafting or a break. Your progress is still followed. Also: /oxp pause, or Shift-click the minimap button."),
+            L("Pause"), function() OXP.MinimapButton.SetPaused(true) end)
         Toggle(p, "groupQuests", L("Group quests"),
             L("Elite quests show up while you're in a group. Off: never shown, even once you have one."))
     end },

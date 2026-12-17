@@ -24,7 +24,7 @@ local GetItemIcon = C_Item and C_Item.GetItemIconByID or _G.GetItemIcon
 local GetContainerItemID = C_Container and C_Container.GetContainerItemID or _G.GetContainerItemID
 
 function Tips.Enabled() return OXP.settings.tooltips ~= false end
-function Tips.NameplatesEnabled() return Tips.Enabled() and OXP.settings.nameplates ~= false end
+function Tips.NameplatesEnabled() return Tips.Enabled() and OXP.settings.nameplates ~= false and not OXP.Paused() end
 
 -- Questie draws its own quest lines on mob tooltips unless turned off
 function Tips.QuestieShowsMobLines()
@@ -680,7 +680,7 @@ OXP.On("NAME_PLATE_UNIT_REMOVED", function(_, unit)
     local plate = C_NamePlate and C_NamePlate.GetNamePlateForUnit and C_NamePlate.GetNamePlateForUnit(unit)
     if plate and plates[plate] then plates[plate]:Hide() end
 end)
-for _, m in ipairs({ "QUESTS_CHANGED", "BAGS_CHANGED", "STEP_CHANGED", "GUIDE_LOADED" }) do
+for _, m in ipairs({ "QUESTS_CHANGED", "BAGS_CHANGED", "STEP_CHANGED", "GUIDE_LOADED", "SETTINGS_CHANGED" }) do
     OXP.Listen(m, function()
         if m == "GUIDE_LOADED" then collectIndex = nil end
         RefreshSoon()

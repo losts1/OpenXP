@@ -62,6 +62,7 @@ local ACCOUNT_DEFAULTS = {
         minimapFadeOverPlayer = true, -- and fade to half right under you
         mapHideBlizzardPOI = true, -- hide the game's own round ? and ... quest markers while ours show
         travel = true,             -- plan trips to other zones
+        autoSkip = true,           -- pass quests it thinks you can't or needn't take (off: GitHub #225)
         -- automation (hold Shift to pause it)
         autoAccept = true,         -- accept the quests the guide picks up
         autoTurnIn = true,         -- turn in the guide's quests once complete

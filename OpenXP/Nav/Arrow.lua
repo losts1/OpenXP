@@ -187,7 +187,7 @@ end
 function Arrow.Refresh()
     local s = OXP.settings
     -- hiding the guide card (minimap button, /oxp card) hides the arrow too
-    local show = (s.arrowShown and s.cardShown ~= false and OXP.Engine.GetGuide() ~= nil) or OXP.PathHints.go ~= nil
+    local show = (s.arrowShown and s.cardShown ~= false and not OXP.Paused() and OXP.Engine.GetGuide() ~= nil) or OXP.PathHints.go ~= nil
     local docked = Arrow.Docked()
     local was = Arrow.shown
     Arrow.shown = show and true or false

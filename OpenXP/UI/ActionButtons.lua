@@ -483,17 +483,17 @@ function Buttons.WantedItem()
     end
     -- a quest in the step that hands you an item to use (the quest log's
     -- special item), while its objectives are still open
-    if GetQuestLogSpecialItemInfo and GetNumQuestLogEntries and GetQuestLogTitle then
-        local quests = {}
-        if walk then
-            quests[walk] = true
-        else
-            for _, step in ipairs(ActiveSteps()) do
-                for _, g in ipairs(step.goals) do
-                    if g.quest and OXP.Goals.State(g, step.marks) == "todo" then quests[g.quest] = true end
-                end
+    local quests = {}
+    if walk then
+        quests[walk] = true
+    else
+        for _, step in ipairs(ActiveSteps()) do
+            for _, g in ipairs(step.goals) do
+                if g.quest and OXP.Goals.State(g, step.marks) == "todo" then quests[g.quest] = true end
             end
         end
+    end
+    if GetQuestLogSpecialItemInfo and GetNumQuestLogEntries and GetQuestLogTitle then
         for i = 1, GetNumQuestLogEntries() or 0 do
             local _, _, _, isHeader, _, isComplete, _, questID = GetQuestLogTitle(i)
             if not isHeader and questID and quests[questID] then
@@ -503,13 +503,15 @@ function Buttons.WantedItem()
                 if id and (not done or showWhenComplete) and (GetItemCount(id) or 0) > 0 then return id, questID end
             end
         end
-        local open = {}
-        for q in pairs(quests) do
-            if not (OXP.Quests.IsComplete and OXP.Quests.IsComplete(q)) then open[q] = true end
-        end
-        local id, q = BagQuestItem(open)
-        if id then return id, q end
     end
+    -- the quest's own usable item in your bags: also when the game has no
+    -- quest log item lookup (GitHub #220: the button never showed)
+    local open = {}
+    for q in pairs(quests) do
+        if not (OXP.Quests.IsComplete and OXP.Quests.IsComplete(q)) then open[q] = true end
+    end
+    local id, q = BagQuestItem(open)
+    if id then return id, q end
 end
 
 --- Who the targets list shows: { { name = n, enemy = bool }, ... }, the
@@ -667,7 +669,7 @@ end
 local function ItemInCombat()
     if not item.itemID then return end
     local s = OXP.settings
-    local id = s.itemButton ~= false and Engine.GetGuide() and Buttons.WantedItem() or nil
+    local id = s.itemButton ~= false and not OXP.Paused() and Engine.GetGuide() and Buttons.WantedItem() or nil
     item.stale = id ~= item.itemID
     Buttons.PaintItem()
 end
@@ -681,7 +683,7 @@ function Buttons.Refresh()
     pending = false
     local s = OXP.settings
     local id, quest = nil, nil
-    if s.itemButton ~= false and Engine.GetGuide() then id, quest = Buttons.WantedItem() end
+    if s.itemButton ~= false and not OXP.Paused() and Engine.GetGuide() then id, quest = Buttons.WantedItem() end
     item.quest, item.stale = quest, nil
     if id ~= item.itemID then
         item.itemID = id
@@ -702,7 +704,7 @@ function Buttons.Refresh()
     end
 
     -- the targets list goes with the guide card when it's hidden
-    local list = (s.targetButton ~= false and s.cardShown ~= false and Engine.GetGuide()) and Buttons.WantedTargets() or {}
+    local list = (s.targetButton ~= false and s.cardShown ~= false and not OXP.Paused() and Engine.GetGuide()) and Buttons.WantedTargets() or {}
     Buttons.count = #list
     local mark = Buttons.CanMark()
     local nth = { [true] = 0, [false] = 0 }

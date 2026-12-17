@@ -7128,3 +7128,6 @@ N.taxi = {
   [3242] = "污化丘陵，海加爾山",
   [3276] = "遠境堡要塞，大河林地",
 }
+
+N.npc["Drazzit Dripvalve"] = "德拉席特‧滴栓"
+N.npc["Gizzix Grimegurgle"] = "吉希克斯‧污流"

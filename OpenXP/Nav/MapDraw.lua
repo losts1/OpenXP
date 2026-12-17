@@ -577,6 +577,7 @@ function Draw.WorldMap()
     local map = wm:GetMapID()
     wmc = wmc or NewCanvas(canvas, min(9000, (canvas:GetFrameLevel() or 1) + 3000))
     Clear(wmc)
+    if OXP.Paused() then if wmp then Clear(wmp) end return end
     local w, h = canvas:GetWidth(), canvas:GetHeight()
     local scale = wm.GetCanvasScale and wm:GetCanvasScale() or 1
     local function P(x, y) return x / 100 * w, y / 100 * h end
@@ -655,6 +656,7 @@ local function DrawMinimap()
     local mm = _G.Minimap
     if not (mm and mm:IsShown()) then return end
     mmc = mmc or NewCanvas(mm, mm:GetFrameLevel() + 2)
+    if OXP.Paused() then lastMini = nil return Clear(mmc) end
     local stops = Draw.Upcoming()
     local areas = Draw.CurrentAreas()
     local plan = OXP.Travel.Current()

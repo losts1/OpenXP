@@ -6,6 +6,12 @@
 local ADDON, OXP = ...
 
 OXP.name = ADDON
+
+--- Paused (GitHub #224: /oxp pause, Shift-click the minimap button): the
+--- guide keeps track of your quests, but nothing shows and nothing is done
+--- for you: no card, arrow, buttons, map lines or pins, nameplate markers
+--- or quest automation, until you resume. Per character.
+function OXP.Paused() return OXP.char ~= nil and OXP.char.paused == true end
 local getMeta = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
 OXP.version = getMeta and getMeta(ADDON, "Version") or "dev"
 

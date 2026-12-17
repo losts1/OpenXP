@@ -73,7 +73,17 @@ local function breadcrumbGone(q)
     return Quests.IsOnQuest(to) or Quests.IsTurnedIn(to)
 end
 
+-- Settings > Guides > "Skip quests it thinks I can't or needn't take" off
+-- (GitHub #225): nothing is passed over on a guess (a giver that didn't
+-- offer it, a breadcrumb past, another quest taken instead). The step waits
+-- until you take the quest or skip it yourself.
+local function guessing()
+    return not (OXP.settings and OXP.settings.autoSkip == false)
+end
+Goals.Guessing = guessing
+
 local function outOfReach(q)
+    if not guessing() then return false end
     local list = OXP.char and OXP.char.notOffered
     -- only while the earlier quest is still missing: once it's turned in the
     -- giver offers it (Skirmish at Echo Ridge, noted while Investigate Echo
@@ -93,7 +103,12 @@ Goals.OutOfReach = outOfReach
 -- With `doneWith`, once one of those is turned in: Distracting Jarven is
 -- only a way to Bitter Rivals' barrel (GitHub #201).
 local function tookOther(g)
+    -- `untilLevel = n`: a quest only worth taking below level n (it's grey
+    -- by then): from n on it's passed unless you already have it. Good
+    -- Steel (level 7) on the way through Elwynn at 14 (GitHub #226).
+    if g.untilLevel and (OXP.Player.level or 1) >= g.untilLevel and not haveQuest(g.quest) then return true end
     if not (g.instead or g.doneWith) or haveQuest(g.quest) then return false end
+    if not guessing() then return false end
     for _, q in ipairs(g.instead or {}) do
         if haveQuest(q) then return true end
     end
@@ -110,7 +125,7 @@ Goals.Define("accept", {
         if haveQuest(g.quest) then return "done" end
         -- a dungeon guide's pickup whose earlier part you haven't done (our
         -- data's chain: Test of Lore part 5 needs part 4) isn't offered yet
-        if g.afterChain then
+        if g.afterChain and guessing() then
             local DB = OXP.QuestDB
             if DB and DB.Blocked and DB.Blocked(g.quest) then return "skip" end
         end

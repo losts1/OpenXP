@@ -47,8 +47,26 @@ b:SetScript("OnDragStart", function(self)
     end)
 end)
 b:SetScript("OnDragStop", function(self) self:SetScript("OnUpdate", nil) end)
+--- Pauses or resumes OpenXP on this character (GitHub #224). `on` nil:
+--- switch. While paused your progress is still followed, so the guide is
+--- on the right step when you resume.
+function MB.SetPaused(on)
+    if on == nil then on = not OXP.Paused() end
+    OXP.char.paused = on and true or nil
+    if on and OXP.StepNav and OXP.StepNav.Hide then OXP.StepNav.Hide() end
+    MB.Refresh()
+    if OXP.Card and OXP.Card.Refresh then OXP.Card.Refresh(true) end
+    OXP.Send("SETTINGS_CHANGED")
+    OXP.Print(on and L("Paused: nothing shows until you resume (/oxp pause again, or click the minimap button). Your progress is still followed.")
+        or L("Resumed."))
+end
+
 b:SetScript("OnClick", function(self, button)
-    if button == "RightButton" then
+    if button == "LeftButton" and IsShiftKeyDown and IsShiftKeyDown() then
+        MB.SetPaused()
+    elseif OXP.Paused() then
+        MB.SetPaused(false)
+    elseif button == "RightButton" then
         OXP.GuidePicker.Toggle("cursor")
     elseif not OXP.Engine.GetGuide() then
         OXP.SmartStart.Run(false)
@@ -66,8 +84,13 @@ b:SetScript("OnEnter", function(self)
         local done, total = OXP.Engine.GetProgress()
         GameTooltip:AddLine(("%s  (%d/%d)"):format(g.name, done, total), 0.8, 0.8, 0.8)
     end
-    GameTooltip:AddLine(L("Left-click: show or hide the guide"), 0.6, 0.6, 0.6)
-    GameTooltip:AddLine(L("Right-click: menu"), 0.6, 0.6, 0.6)
+    if OXP.Paused() then
+        GameTooltip:AddLine(L("Paused. Click to resume."), 1, 0.82, 0)
+    else
+        GameTooltip:AddLine(L("Left-click: show or hide the guide"), 0.6, 0.6, 0.6)
+        GameTooltip:AddLine(L("Right-click: menu"), 0.6, 0.6, 0.6)
+        GameTooltip:AddLine(L("Shift-click: pause OpenXP"), 0.6, 0.6, 0.6)
+    end
     GameTooltip:Show()
 end)
 b:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -81,11 +104,21 @@ function MB.Refresh()
         Place()
         b:Show()
     end
+    -- greyed while paused, so it's clear why nothing shows
+    if b.icon.SetDesaturated then b.icon:SetDesaturated(OXP.Paused()) end
+    b.icon:SetAlpha(OXP.Paused() and 0.6 or 1)
 end
 
 OXP.OnReady(MB.Refresh)
+OXP.OnReady(function()
+    if OXP.Paused() then OXP.Print(L("Paused. /oxp pause or click the minimap button to resume.")) end
+end)
 OXP.AddCommand("minimap", "hide or show the minimap button", function()
     OXP.settings.minimap.hide = not OXP.settings.minimap.hide
     OXP.settings.minimapShown = not OXP.settings.minimap.hide
     MB.Refresh()
 end)
+OXP.AddCommand("pause", "pause or resume OpenXP: hides everything and stops automation (also: Shift-click the minimap button)", function()
+    MB.SetPaused()
+end)
+OXP.AddCommand("resume", nil, function() MB.SetPaused(false) end)

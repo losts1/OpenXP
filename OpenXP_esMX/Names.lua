@@ -5959,3 +5959,6 @@ N.taxi = {
   [3242] = "Laderas Maculadas, Monte Hyjal",
   [3276] = "Fortaleza de Farholde, Claros del Río",
 }
+
+N.npc["Drazzit Dripvalve"] = "Drazzit Gotera"
+N.npc["Gizzix Grimegurgle"] = "Gizzix Gluglú"
