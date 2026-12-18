@@ -90,10 +90,19 @@ def split_line(s):
     return cmd, args, text, only, note
 
 
+# 1.x step lines with no 2.0 goal: what to use instead
+SKIPPED = {
+    "abandon": "2.0 never abandons quests; say it in a >> text line",
+    "hs": "write the hearth as a >> text line (\"Hearth to Ironforge\"); the card adds the cooldown",
+}
+
+
 def parse_goal(cmd, args, where):
     g = {"kind": cmd}
     if cmd in ("accept", "turnin"):
-        q = args
+        # 1.x chain form ".accept <id>,2,<prereq>": 2.0 works out the chain
+        # from its quest data, so only the quest id is kept (GitHub #108)
+        q = args.split(",")[0].strip()
         if q.startswith("-"):
             g["optional"] = True
             q = q[1:]
@@ -176,6 +185,12 @@ def parse_guide(body, where):
             step["goals"].append({"kind": "text", "text": s[2:].strip()})
         elif s.startswith("."):
             cmd, args, text, only, note = split_line(s)
+            if cmd in SKIPPED:
+                # 1.x lines 2.0 has no goal for (GitHub #108): left out, said so
+                print("note: .%s left out in %s (%s)" % (cmd, here, SKIPPED[cmd]), file=sys.stderr)
+                if text:
+                    step["goals"].append({"kind": "text", "text": text})
+                continue
             g = parse_goal(cmd, args, here)
             for k, v in (("text", text), ("only", only), ("note", note)):
                 if v is not None:

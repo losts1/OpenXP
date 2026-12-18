@@ -141,10 +141,18 @@ local function NodeIdByName(name)
     end
 end
 
+-- A time you flew, else one your group or guild flew (GitHub #208).
+local function Known(from, to)
+    local key = FlightKey(from, to)
+    local own = OXP.db and OXP.db.flightTimes
+    if own and own[key] then return own[key] end
+    local shared = OXP.db and OXP.db.sharedFlightTimes
+    return shared and shared[key] or nil
+end
+
 -- One leg: what you flew before, else the game's own time.
 local function LegTime(from, to)
-    local db = OXP.db and OXP.db.flightTimes
-    local known = db and db[FlightKey(from, to)]
+    local known = Known(from, to)
     if known then return known end
     local a, b = NodeIdByName(from), NodeIdByName(to)
     local times = OXP.flightData and OXP.flightData.times
@@ -184,8 +192,7 @@ end
 --- `stops`: the flight masters it lands at on the way, in order, ending
 --- with `to` (from the taxi map), when known.
 function Timers.FlightEstimate(from, to, stops)
-    local db = OXP.db and OXP.db.flightTimes
-    local known = db and db[FlightKey(from, to)]
+    local known = Known(from, to)
     if known then return known end
     local a, b = NodeIdByName(from), NodeIdByName(to)
     local times = OXP.flightData and OXP.flightData.times
@@ -223,6 +230,7 @@ function Timers.EndFlight()
     if took > 5 and OXP.db then
         OXP.db.flightTimes = OXP.db.flightTimes or {}
         OXP.db.flightTimes[FlightKey(flight.from, flight.to)] = math.floor(took + 0.5)
+        Timers.ShareFlight(flight.from, flight.to, math.floor(took + 0.5))
     end
     flight, Timers.flight = nil, nil
     bar:Hide()
@@ -286,4 +294,68 @@ watcher:SetScript("OnUpdate", function(_, elapsed)
     end
     if onTaxi and not now then Timers.EndFlight() end
     onTaxi = now
+end)
+
+------------------------------------------------------------------------
+-- Shared flight times (GitHub #208): when you land, the time goes to your
+-- group and guild (addon message, nothing in chat), and the times they
+-- send fill in flights you haven't taken yet. Your own times come first.
+-- Settings > Buttons and timers > "Share flight times".
+------------------------------------------------------------------------
+
+local PREFIX = "OXPFT"
+local registered
+local function Register()
+    if registered then return true end
+    local reg = C_ChatInfo and C_ChatInfo.RegisterAddonMessagePrefix or _G.RegisterAddonMessagePrefix
+    if not reg then return false end
+    pcall(reg, PREFIX)
+    registered = true
+    return true
+end
+
+local function Sharing() return OXP.settings and OXP.settings.shareFlightTimes ~= false end
+
+--- The message for one flight ("1|from|to|seconds"), or nil when a name
+--- can't go in it.
+function Timers.FlightMessage(from, to, secs)
+    if type(from) ~= "string" or type(to) ~= "string" or from == "" or to == "" then return nil end
+    if from:find("|", 1, true) or to:find("|", 1, true) then return nil end
+    local msg = ("1|%s|%s|%d"):format(from, to, secs)
+    if #msg > 250 then return nil end
+    return msg
+end
+
+function Timers.ShareFlight(from, to, secs)
+    if not Sharing() or not Register() then return end
+    local send = C_ChatInfo and C_ChatInfo.SendAddonMessage or _G.SendAddonMessage
+    local msg = send and Timers.FlightMessage(from, to, secs)
+    if not msg then return end
+    local channels = {}
+    if IsInRaid and IsInRaid() then channels[#channels + 1] = "RAID"
+    elseif IsInGroup and IsInGroup() then channels[#channels + 1] = "PARTY" end
+    if IsInGuild and IsInGuild() then channels[#channels + 1] = "GUILD" end
+    for _, ch in ipairs(channels) do pcall(send, PREFIX, msg, ch) end
+end
+
+--- A flight time someone sent: kept unless you flew it yourself. Returns
+--- true when it was kept.
+function Timers.ReceiveFlight(msg)
+    if not (Sharing() and OXP.db and type(msg) == "string") then return false end
+    local v, from, to, secs = msg:match("^(%d+)|([^|]+)|([^|]+)|(%d+)$")
+    secs = tonumber(secs)
+    if v ~= "1" or not secs or secs < 10 or secs > 3600 or #from > 80 or #to > 80 then return false end
+    local key = FlightKey(from, to)
+    if OXP.db.flightTimes and OXP.db.flightTimes[key] then return false end
+    OXP.db.sharedFlightTimes = OXP.db.sharedFlightTimes or {}
+    OXP.db.sharedFlightTimes[key] = secs
+    return true
+end
+
+OXP.OnReady(Register)
+OXP.On("CHAT_MSG_ADDON", function(_, prefix, msg, _, sender)
+    if prefix ~= PREFIX then return end
+    local me = UnitName and UnitName("player")
+    if me and type(sender) == "string" and (sender == me or sender:match("^([^-]+)") == me) then return end
+    Timers.ReceiveFlight(msg)
 end)

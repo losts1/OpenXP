@@ -327,6 +327,7 @@ local PAGES = {
                 if v then OXP.settings.flightTimerPos = nil end
                 OXP.Timers.Preview()
             end)
+        Toggle(p, "shareFlightTimes", L("Share flight times"), L("When you land, OpenXP players in your group and guild get how long the flight took, and you get theirs, so the flight timer knows flights you haven't taken yet. Nothing shows in chat."))
         Toggle(p, "hearthReminder", L("Hearthstone reminder"), L("Says when the Hearthstone is ready on steps that use it."))
     end },
     { key = "extras", title = L("Extras"), sub = L("Small helpers around the game"), build = function(p)

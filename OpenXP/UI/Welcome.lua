@@ -12,6 +12,14 @@ local BLUE = "|cFF5AB8FF"
 -- Newest first.
 Welcome.CHANGELOG = {
     {
+        version = "2.1.3", date = "2026-12",
+        changes = {
+            "Flight times are shared: when you land, OpenXP players in your group and guild get how long the flight took, and you get theirs, so the flight timer knows flights you haven't taken yet. Nothing shows in chat. Settings > Buttons and timers > Share flight times.",
+            "For other addons: OpenXP.API now gives the step's targets, tells you when the step changes, and lets another addon add its own guides (they show in Pick a guide under their own group).",
+            "Eastern Plaguelands: no more \"Set your Hearthstone to Light's Hope Chapel\": there's no innkeeper there on Forever.",
+        },
+    },
+    {
         version = "2.1.2", date = "2026-12",
         changes = {
             "New: pause OpenXP with /oxp pause, Shift-click on the minimap button, or Settings > Guides > Pause. The card, arrow, buttons, map lines and pins, nameplate markers and quest automation all go away until you resume (click the minimap button), so it's out of the way while you craft. Your progress is still followed.",

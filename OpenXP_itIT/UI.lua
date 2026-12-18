@@ -547,3 +547,5 @@ U["When a quest's giver didn't offer it, or you took another quest instead, the 
 U["Pause OpenXP"] = "Metti in pausa OpenXP"
 U["Hides the card, arrow, buttons, map lines and pins and stops automation until you resume, for crafting or a break. Your progress is still followed. Also: /oxp pause, or Shift-click the minimap button."] = "Nasconde la scheda, la freccia, i pulsanti, le linee e i segnalini della mappa e ferma l'automazione finché non riprendi, per le professioni o una pausa. I tuoi progressi vengono comunque seguiti. Anche: /oxp pause, o Maiusc-clic sul pulsante della minimappa."
 U["Pause"] = "Pausa"
+U["Share flight times"] = "Condividi i tempi di volo"
+U["When you land, OpenXP players in your group and guild get how long the flight took, and you get theirs, so the flight timer knows flights you haven't taken yet. Nothing shows in chat."] = "Quando atterri, i giocatori OpenXP del tuo gruppo e della tua gilda ricevono quanto è durato il volo, e tu ricevi i loro, così il timer conosce voli che non hai ancora fatto. Nella chat non compare nulla."

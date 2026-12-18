@@ -554,3 +554,5 @@ U["When a quest's giver didn't offer it, or you took another quest instead, the 
 U["Pause OpenXP"] = "暂停 OpenXP"
 U["Hides the card, arrow, buttons, map lines and pins and stops automation until you resume, for crafting or a break. Your progress is still followed. Also: /oxp pause, or Shift-click the minimap button."] = "在你恢复之前隐藏卡片、箭头、按钮、地图路线和图标并停止自动化，适合做专业或休息时使用。你的进度仍会被跟踪。也可以：/oxp pause，或 Shift-点击小地图按钮。"
 U["Pause"] = "暂停"
+U["Share flight times"] = "共享飞行时间"
+U["When you land, OpenXP players in your group and guild get how long the flight took, and you get theirs, so the flight timer knows flights you haven't taken yet. Nothing shows in chat."] = "降落时，你小队和公会中使用 OpenXP 的玩家会收到这次飞行的用时，你也会收到他们的，这样计时器也知道你还没飞过的航线。聊天框中不会显示任何内容。"

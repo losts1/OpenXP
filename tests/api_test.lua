@@ -22,7 +22,7 @@ do
     local game, OXP = newGame({ level = 10, map = 1429, x = 50, y = 50 })
     local api = _G.OpenXP and _G.OpenXP.API
     t.ok(type(api) == "table", "the OpenXP.API table is published")
-    t.eq(api.version, 1, "contract version")
+    t.eq(api.version, 2, "contract version")
     t.eq(type(api.GetStep), "function", "GetStep is published")
     t.eq(type(api.SetArrowHidden), "function", "SetArrowHidden is published")
     OXP.Engine.Unload()
@@ -79,6 +79,35 @@ do
     t.eq(step and #step.quests, 2, "the objective goal and the hand-in are both kept")
     t.eq(step and step.quests[1].action, nil, "the objective names no action")
     t.eq(step and step.quests[2].action, "turnin", "the hand-in does")
+    t.eq(#game.errors, 0, "no Lua errors: " .. table.concat(game.errors, " | "))
+end
+
+print("-- version 2: targets, callbacks and guides from another addon (GitHub #176, #108)")
+do
+    local game, OXP = newGame({ level = 10, map = 1429, x = 50, y = 50 })
+    local api = _G.OpenXP.API
+    local events = {}
+    t.ok(api.RegisterCallback(function(e) events[#events + 1] = e end), "a callback is taken")
+    t.eq(api.AddGuides({ file = "MyAddon", { name = "10-11 My Elwynn", group = "My guides", steps = {
+        {
+            { "goto", zone = "1429", x = 49, y = 43 },
+            { "complete", quest = 783, obj = 1, text = "Kill Kobold Vermin: 10" },
+            { "mob", name = "Kobold Vermin" },
+        },
+    } } }), 1, "one guide added from another addon")
+    local mine
+    for _, g in ipairs(OXP.Registry.All()) do if g.name == "10-11 My Elwynn" then mine = g end end
+    t.ok(mine and mine.group == "My guides", "it's in the registry under its own group")
+    game:Accept(783, 1)
+    OXP.Engine.Load(mine.key)
+    game:Flush()
+    local seen = false
+    for _, e in ipairs(events) do if e == "GUIDE_LOADED" then seen = true end end
+    t.ok(seen, "the callback hears GUIDE_LOADED")
+    local targets = api.GetTargets()
+    t.eq(targets[1] and targets[1].name, "Kobold Vermin", "GetTargets names the step's mob")
+    t.eq(targets[1] and targets[1].enemy, true, "as an enemy")
+    t.eq(api.AddGuides("nonsense"), 0, "a bad call adds nothing")
     t.eq(#game.errors, 0, "no Lua errors: " .. table.concat(game.errors, " | "))
 end
 

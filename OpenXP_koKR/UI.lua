@@ -554,3 +554,5 @@ U["When a quest's giver didn't offer it, or you took another quest instead, the 
 U["Pause OpenXP"] = "OpenXP 일시 정지"
 U["Hides the card, arrow, buttons, map lines and pins and stops automation until you resume, for crafting or a break. Your progress is still followed. Also: /oxp pause, or Shift-click the minimap button."] = "다시 시작할 때까지 카드, 화살표, 버튼, 지도 선과 핀을 숨기고 자동화를 멈춥니다. 전문 기술이나 휴식할 때 쓰세요. 진행 상황은 계속 추적됩니다. 또는: /oxp pause, 미니맵 버튼 Shift-클릭."
 U["Pause"] = "일시 정지"
+U["Share flight times"] = "비행 시간 공유"
+U["When you land, OpenXP players in your group and guild get how long the flight took, and you get theirs, so the flight timer knows flights you haven't taken yet. Nothing shows in chat."] = "착륙하면 파티와 길드의 OpenXP 사용자에게 비행 시간이 전달되고 그들의 시간도 받아, 아직 타 보지 않은 비행도 타이머가 알게 됩니다. 대화창에는 아무것도 표시되지 않습니다."

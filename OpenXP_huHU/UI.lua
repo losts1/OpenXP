@@ -541,3 +541,5 @@ U["When a quest's giver didn't offer it, or you took another quest instead, the 
 U["Pause OpenXP"] = "OpenXP szüneteltetése"
 U["Hides the card, arrow, buttons, map lines and pins and stops automation until you resume, for crafting or a break. Your progress is still followed. Also: /oxp pause, or Shift-click the minimap button."] = "Elrejti a kártyát, a nyilat, a gombokat, a térkép vonalait és jelölőit, és leállítja az automatizálást, amíg nem folytatod, például szakmázáshoz vagy szünethez. A haladásod továbbra is követve van. Vagy: /oxp pause, illetve Shift-kattintás a minitérkép gombjára."
 U["Pause"] = "Szünet"
+U["Share flight times"] = "Repülési idők megosztása"
+U["When you land, OpenXP players in your group and guild get how long the flight took, and you get theirs, so the flight timer knows flights you haven't taken yet. Nothing shows in chat."] = "Leszálláskor a csoportodban és céhedben lévő OpenXP-játékosok megkapják, mennyi ideig tartott a repülés, te pedig az övéket, így az időzítő olyan repüléseket is ismer, amelyeken még nem voltál. A csevegésben semmi sem jelenik meg."
